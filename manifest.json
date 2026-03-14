@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "NetSuite Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered NetSuite documentation assistant using Claude",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.netsuite.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.netsuite.com/*"],
+      "js": ["content/content-script.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "options/options.html",
+    "default_title": "NetSuite Assistant Settings"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sidebar/sidebar.html",
+        "data/*"
+      ],
+      "matches": ["*://*.netsuite.com/*"]
+    }
+  ],
+  "commands": {
+    "toggle-sidebar": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+N",
+        "mac": "Command+Shift+N"
+      },
+      "description": "Toggle NetSuite Assistant sidebar"
+    }
+  }
+}

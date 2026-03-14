@@ -1,0 +1,53 @@
+{
+  "name": "netsuite-assistant",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI-powered NetSuite documentation assistant browser extension",
+  "scripts": {
+    "build:data": "node --loader ts-node/esm src/data/build-index.ts",
+    "build:chrome": "webpack --config webpack.config.cjs --env target=chrome",
+    "build:firefox": "webpack --config webpack.config.cjs --env target=firefox",
+    "build:safari": "npm run build:chrome && xcrun safari-web-extension-converter dist/chrome --app-name 'NetSuite Assistant'",
+    "build:all": "npm run build:data && npm run build:chrome && npm run build:firefox",
+    "dev": "webpack --watch --config webpack.config.cjs --env target=chrome",
+    "test": "jest",
+    "lint": "eslint src --ext .ts,.tsx"
+  },
+  "keywords": [
+    "netsuite",
+    "browser-extension",
+    "claude",
+    "ai",
+    "documentation"
+  ],
+  "author": "Ryan Hill",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "webextension-polyfill": "^0.12.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/webextension-polyfill": "^0.12.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.2",
+    "eslint": "^8.57.0",
+    "html-webpack-plugin": "^5.6.0",
+    "jest": "^29.7.0",
+    "style-loader": "^4.0.0",
+    "terser-webpack-plugin": "^5.3.10",
+    "ts-jest": "^29.1.5",
+    "ts-loader": "^9.5.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.2",
+    "webpack": "^5.92.1",
+    "webpack-cli": "^5.1.4"
+  }
+}

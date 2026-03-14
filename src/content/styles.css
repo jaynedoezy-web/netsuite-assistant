@@ -1,0 +1,43 @@
+/**
+ * Content Script Styles for NetSuite Assistant
+ * Minimal styles - most styling is in the sidebar iframe
+ */
+
+/* Ensure sidebar iframe has correct z-index */
+#ns-assistant-sidebar {
+  z-index: 2147483647 !important;
+}
+
+/* Smooth body margin transition when sidebar opens/closes */
+body.ns-assistant-sidebar-open {
+  margin-right: 400px !important;
+  transition: margin-right 0.3s ease-in-out !important;
+}
+
+/* Toggle button hover animation */
+#ns-assistant-toggle:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+#ns-assistant-toggle:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Accessibility - focus styles */
+#ns-assistant-toggle:focus {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+#ns-assistant-toggle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  #ns-assistant-sidebar,
+  #ns-assistant-toggle,
+  body {
+    transition: none !important;
+  }
+}
